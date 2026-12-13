@@ -150,15 +150,17 @@ html[data-profile="fullstack"] #panel-fullstack{display:block}
 .plinks a{display:inline-flex;align-items:center;gap:6px}.plinks a:hover{text-decoration:underline}
 
 /* project ordering by active profile */
-html[data-profile="devops"] #p-terraform{order:1}
+html[data-profile="devops"] #p-iac{order:1}
 html[data-profile="devops"] #p-deploy{order:2}
 html[data-profile="devops"] #p-medismart{order:3}
-html[data-profile="devops"] #p-inventory{order:4}
+html[data-profile="devops"] #p-mediatheque{order:4}
+html[data-profile="devops"] #p-inventory{order:5}
 
 html[data-profile="fullstack"] #p-medismart{order:1}
-html[data-profile="fullstack"] #p-deploy{order:2}
-html[data-profile="fullstack"] #p-terraform{order:3}
-html[data-profile="fullstack"] #p-inventory{order:4}
+html[data-profile="fullstack"] #p-mediatheque{order:2}
+html[data-profile="fullstack"] #p-deploy{order:3}
+html[data-profile="fullstack"] #p-iac{order:4}
+html[data-profile="fullstack"] #p-inventory{order:5}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
@@ -419,33 +421,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <!-- 6. Projets -->
 <section id="projets" aria-labelledby="t-proj">
   <h2 id="t-proj">Projets académiques et personnels</h2>
-  <p class="sub">Quatre projets concrets, de la conception logicielle au déploiement cloud automatisé. L'ordre s'adapte au profil sélectionné.</p>
+  <p class="sub">Cinq projets concrets, de la conception logicielle au déploiement cloud automatisé. L'ordre s'adapte au profil sélectionné.</p>
   <div class="grid" id="projects-grid">
 
-    <!-- Projet Terraform Multi-Env (NOUVEAU) -->
-    <article class="card project" id="p-terraform">
-      <a class="shot has-img" href="assets/terraform-multi-env-architecture.png" target="_blank" rel="noopener" aria-label="Agrandir le schéma d'architecture Terraform Multi-Env">
-        <img src="assets/terraform-multi-env-architecture.png" width="1600" height="800" loading="lazy" alt="Schéma d'architecture : une pull request déclenche GitHub Actions (fmt, validate, tflint, checkov, plan), qui valide les modules Terraform réseau et cluster avec un état distant verrouillé sur GCS, pour les environnements dev et prod sur GCP et un module réseau porté vers AWS.">
+    <!-- Projet IaC Multi-Env (Terraform, Ansible, Helm) -->
+    <article class="card project" id="p-iac">
+      <a class="shot has-img" href="assets/iac-multi-env-architecture.svg" target="_blank" rel="noopener" aria-label="Agrandir le schéma d'architecture IaC Multi-Env">
+        <img src="assets/iac-multi-env-architecture.svg" width="1600" height="800" loading="lazy" alt="Schéma d'architecture : GitHub Actions vérifie le code (terraform fmt, validate, tflint, checkov, ansible-lint, helm lint). Terraform crée un réseau Docker, des nœuds Ubuntu et un cluster kind pour les environnements dev et prod. Ansible configure les nœuds avec les rôles common et webserver. Helm déploie l'application sur le cluster kind avec des values dev et prod.">
       </a>
       <div class="pbody">
-        <h3>Terraform Multi-Env</h3>
-        <p class="need">Une infrastructure Terraform réutilisable et vérifiée automatiquement, sur GCP et AWS (projet personnel).</p>
+        <h3>IaC Multi-Env : Terraform, Ansible, Helm</h3>
+        <p class="need">Une plateforme d'Infrastructure as Code 100 % locale (Docker et kind), vérifiée automatiquement (projet personnel).</p>
         <ul class="ticks">
-          <li>Modules Terraform réutilisables (réseau, cluster) avec remote state verrouillé (backend GCS) et séparation des environnements dev / prod.</li>
-          <li>Pipeline GitHub Actions : fmt, validate, tflint, checkov (scan de sécurité) et plan sur chaque pull request.</li>
-          <li>Portage du module réseau vers AWS (VPC) pour valider l'approche multi-cloud.</li>
+          <li><b>Terraform</b> : modules réutilisables (réseau, nœuds, cluster kind) et environnements dev / prod avec un state séparé chacun.</li>
+          <li><b>Ansible</b> : rôles <b>common</b> et <b>webserver</b> (paquets, utilisateur, Nginx, template Jinja2, handler), variables par environnement, exécution idempotente vérifiée (<code>changed=0</code> au second passage).</li>
+          <li><b>Helm</b> : chart maison déployé sur le cluster kind, values dev (1 réplica) et prod (3 réplicas), upgrade et rollback.</li>
+          <li>Pipeline <b>GitHub Actions</b> sur chaque pull request : fmt, validate, tflint, checkov, ansible-lint et helm lint.</li>
         </ul>
         <ul class="pills">
           <li class="k">Terraform</li>
-          <li class="k">GCP</li>
+          <li class="k">Ansible</li>
+          <li class="k">Helm</li>
+          <li class="k">Kubernetes</li>
           <li class="k">GitHub Actions</li>
-          <li>AWS</li>
+          <li>Docker</li>
+          <li>kind</li>
           <li>checkov</li>
           <li>tflint</li>
-          <li>GCS</li>
+          <li>ansible-lint</li>
         </ul>
         <div class="plinks">
-          <a href="https://github.com/HamzaDioua/terraform-multi-env" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#ext"/></svg></a>
+          <a href="https://github.com/HamzaDioua/iac-multi-env" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#ext"/></svg></a>
         </div>
       </div>
     </article>
@@ -504,6 +510,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         </ul>
         <div class="plinks">
           <a href="https://github.com/HamzaDioua/MediSmart" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#ext"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projet Réseau de médiathèques -->
+    <article class="card project" id="p-mediatheque">
+      <a class="shot has-img" href="assets/mediatheque-architecture.svg" target="_blank" rel="noopener" aria-label="Agrandir le schéma d'architecture de l'application Réseau de médiathèques">
+        <img src="assets/mediatheque-architecture.svg" width="1600" height="800" loading="lazy" alt="Schéma d'architecture : trois profils d'utilisateurs (adhérent, bibliothécaire, administrateur) se connectent à une application Symfony 7.4 composée d'une couche de sécurité à trois rôles, du back-office EasyAdmin et de la logique métier des prêts, retours, réservations et pénalités. L'application utilise Doctrine ORM et une base MySQL 8, dans un déploiement Docker Compose.">
+      </a>
+      <div class="pbody">
+        <h3>Réseau de médiathèques</h3>
+        <p class="need">Application de gestion d'un réseau de médiathèques : catalogue, exemplaires, adhérents et circulation des prêts.</p>
+        <ul class="ticks">
+          <li>Modélisé le domaine (œuvres, éditions, contributeurs, exemplaires, sites, adhérents, formules) avec <b>Doctrine ORM</b> sur <b>MySQL 8</b> et construit le back-office <b>EasyAdmin</b>.</li>
+          <li>Implémenté la circulation : prêts, retours avec choix du site de réception (l'exemplaire est déplacé), prolongations et règles d'éligibilité.</li>
+          <li>Géré les réservations en file d'attente (attribution au retour, mise de côté de 5 jours) et le calcul des pénalités de retard, perte et dégradation.</li>
+          <li>Sécurisé l'accès avec trois rôles (adhérent, bibliothécaire, administrateur) ; livré un déploiement de démonstration <b>Docker</b> avec données de test et des vérifications automatisées (PHPUnit, validation du schéma, lint).</li>
+        </ul>
+        <ul class="pills">
+          <li class="k">Symfony</li>
+          <li class="k">PHP</li>
+          <li>Doctrine ORM</li>
+          <li>MySQL</li>
+          <li>EasyAdmin</li>
+          <li>Docker</li>
+          <li>PHPUnit</li>
+        </ul>
+        <div class="plinks">
+          <a href="https://github.com/HamzaDioua/mediatheque" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#ext"/></svg></a>
         </div>
       </div>
     </article>
